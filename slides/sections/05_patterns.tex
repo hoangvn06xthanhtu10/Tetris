@@ -1,0 +1,203 @@
+% ==================== SLIDE 16: DESIGN PATTERN 1 - STATE PATTERN ====================
+\begin{frame}{Design Pattern 1: State Pattern}{Quản lý vòng đời \& chuyển đổi trạng thái trò chơi}
+    \vspace{0.15cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.50\textwidth}
+            \begin{tetrisbox}{Vấn đề \& Giải pháp}
+                \scriptsize
+                \textbf{Vấn đề:} Vòng đời Tetris gồm: \textit{Menu, Playing, Paused, HighScores, GameOver}. Nếu dùng \texttt{switch-case} khổng lồ trong vòng lặp game, mã nguồn sẽ trở thành \textit{God Object}, vi phạm nguyên lý \textbf{SRP} và \textbf{OCP}.\\[0.15cm]
+                \textbf{Giải pháp State Pattern:}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.08cm}
+                    \item \texttt{GameEngine} đóng vai trò \textbf{Context}.
+                    \item \texttt{GameState} là giao diện trừu tượng (\textbf{State}).
+                    \item Các lớp con (\texttt{PlayingState}, \texttt{PauseState}...) đóng gói logic riêng rẽ cho từng pha.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.47\textwidth}
+            \vspace{0.25cm}
+            \centering
+            \begin{tikzpicture}[
+                scale=0.68, transform shape,
+                box/.style={rectangle, draw=TetrisNavy, rounded corners=2pt, fill=white, font=\scriptsize, inner sep=0pt, drop shadow},
+                intf/.style={rectangle, draw=TetrisPurple, rounded corners=2pt, fill=white, font=\scriptsize, inner sep=0pt, drop shadow}
+            ]
+                \node[box] (ctx) at (-2.4, 1.5) {
+                    \begin{tabular}{l}
+                        \multicolumn{1}{c}{\cellcolor{TetrisNavy}\textcolor{white}{\textbf{GameEngine (Context)}}} \\ \hline
+                        \texttt{- currentState: GameState*} \\ \hline
+                        \texttt{+ changeState(s): void} \\
+                        \texttt{+ update(dt: float): void} \\
+                        \texttt{+ render(): void}
+                    \end{tabular}
+                };
+                \node[intf] (st) at (2.5, 1.5) {
+                    \begin{tabular}{l}
+                        \multicolumn{1}{c}{\cellcolor{TetrisPurple}\textcolor{white}{\textbf{$\ll$interface$\gg$ GameState}}} \\ \hline
+                        \texttt{+ handleInput(e\&): void} \\
+                        \texttt{+ update(e\&, dt): void} \\
+                        \texttt{+ render(e\&): void}
+                    \end{tabular}
+                };
+                \node[box] (menu) at (0.6, -1.5) {
+                    \begin{tabular}{l}
+                        \multicolumn{1}{c}{\cellcolor{TetrisNavy}\textcolor{white}{\textbf{MenuState}}} \\ \hline
+                        \texttt{+ handleInput()} \\
+                        \texttt{+ update()} \\
+                        \texttt{+ render()}
+                    \end{tabular}
+                };
+                \node[box] (play) at (3.9, -1.5) {
+                    \begin{tabular}{l}
+                        \multicolumn{1}{c}{\cellcolor{TetrisNavy}\textcolor{white}{\textbf{PlayingState}}} \\ \hline
+                        \texttt{+ handleInput()} \\
+                        \texttt{+ update()} \\
+                        \texttt{+ render()}
+                    \end{tabular}
+                };
+
+                \draw[-{Latex[length=2mm]}, thick] (ctx.east) -- node[above, font=\tiny]{1 owns} (st.west);
+                \draw[-{Triangle[open, length=2.4mm]}, thick, TetrisPurple] (menu.north) -- (st.south);
+                \draw[-{Triangle[open, length=2.4mm]}, thick, TetrisPurple] (play.north) -- (st.south);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 17: STATE PATTERN CODE ====================
+\begin{frame}[fragile]{State Pattern: Đoạn mã hiện thực}{Minh họa mã nguồn C++20 thể hiện tính đa hình và ủy quyền trạng thái}
+\begin{lstlisting}[style=tetriscpp]
+// State Interface: Truu tuong hoa hanh vi cua tung man hinh
+class GameEngine;
+class GameState {
+public:
+    virtual ~GameState() = default;
+    virtual void handleInput(GameEngine& engine) = 0;
+    virtual void update(GameEngine& engine, float dt) = 0;
+    virtual void render(GameEngine& engine) = 0;
+};
+
+// Concrete State: Trang thai dang choi (PlayingState)
+class PlayingState : public GameState {
+public:
+    void handleInput(GameEngine& engine) override {
+        if (engine.consumeKeyPress(KeyAction::Pause)) {
+            // Chuyen sang trang thai Tam dung (PauseState)
+            engine.changeState(std::make_unique<PauseState>());
+            return;
+        }
+        // Xu ly di chuyen, xoay SRS, Hold, Hard Drop...
+    }
+    void update(GameEngine& engine, float dt) override {
+        engine.getBoard().update(dt);
+        if (engine.getBoard().isGameOver()) {
+            engine.changeState(std::make_unique<GameOverState>());
+        }
+    }
+    void render(GameEngine& engine) override { engine.getRenderer().renderWindow(engine); }
+};
+\end{lstlisting}
+\end{frame}
+
+% ==================== SLIDE 18: DESIGN PATTERN 2 - FACTORY METHOD ====================
+\begin{frame}{Design Pattern 2: Factory Method}{Cơ chế sinh khối Tetromino công bằng theo chuẩn 7-Bag}
+    \vspace{0.15cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.50\textwidth}
+            \begin{tetrisbox}{Vấn đề \& Giải pháp}
+                \scriptsize
+                \textbf{Vấn đề:} Khởi tạo 7 loại Tetromino có ma trận khác nhau. Nếu dùng \texttt{rand() \% 7} độc lập, người chơi dễ gặp chuỗi 20 khối thiếu khối \textbf{I} (\textit{I-Drought}) hoặc 5 khối \textbf{Z} liên tiếp, gây ức chế.\\[0.15cm]
+                \textbf{Giải pháp Factory Method + 7-Bag:}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.08cm}
+                    \item \texttt{TetrominoFactory} đóng gói hoàn toàn logic khởi tạo đối tượng.
+                    \item Thuật toán \textbf{7-Bag Randomizer}: Đưa đủ 7 khối vào ``túi'', xáo trộn (\textit{shuffle}) bằng \texttt{std::mt19937}, rồi rút dần theo FIFO.
+                    \item Đảm bảo toán học: Không bao giờ quá \textbf{12 lượt} thiếu khối \textbf{I}.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.47\textwidth}
+            \vspace{0.25cm}
+            \centering
+            \begin{tikzpicture}[
+                scale=0.68, transform shape,
+                box/.style={rectangle, draw=TetrisNavy, rounded corners=2pt, fill=white, font=\scriptsize, inner sep=0pt, drop shadow},
+                abst/.style={rectangle, draw=TetrisTeal, rounded corners=2pt, fill=white, font=\scriptsize, inner sep=0pt, drop shadow}
+            ]
+                \node[box] (fac) at (-2.3, 1.5) {
+                    \begin{tabular}{l}
+                        \multicolumn{1}{c}{\cellcolor{TetrisNavy}\textcolor{white}{\textbf{TetrominoFactory}}} \\ \hline
+                        \texttt{- bag: vector<PieceType>} \\
+                        \texttt{- rng: std::mt19937} \\ \hline
+                        \texttt{+ refillBag(): void} \\
+                        \texttt{+ createNextPiece()}
+                    \end{tabular}
+                };
+                \node[abst] (tet) at (2.5, 1.5) {
+                    \begin{tabular}{l}
+                        \multicolumn{1}{c}{\cellcolor{TetrisTeal}\textcolor{white}{\textbf{$\ll$abstract$\gg$ Tetromino}}} \\ \hline
+                        \texttt{\# shape: int[4][4]} \\
+                        \texttt{\# color: Color} \\ \hline
+                        \texttt{+ rotateCW(): void} \\
+                        \texttt{+ clone(): unique\_ptr}
+                    \end{tabular}
+                };
+                \node[box] (ip) at (0.8, -1.4) {
+                    \begin{tabular}{l}
+                        \multicolumn{1}{c}{\cellcolor{TetrisNavy}\textcolor{white}{\textbf{IPiece}}} \\ \hline
+                        \texttt{+ IPiece()} \\
+                        \texttt{+ rotateCW() override}
+                    \end{tabular}
+                };
+                \node[box] (tp) at (4.0, -1.4) {
+                    \begin{tabular}{l}
+                        \multicolumn{1}{c}{\cellcolor{TetrisNavy}\textcolor{white}{\textbf{TPiece}}} \\ \hline
+                        \texttt{+ TPiece()} \\
+                        \texttt{+ clone() override}
+                    \end{tabular}
+                };
+
+                \draw[-{Latex[length=2mm]}, dashed, thick] (fac.east) -- node[above, font=\tiny]{creates} (tet.west);
+                \draw[-{Triangle[open, length=2.4mm]}, thick, TetrisTeal] (ip.north) -- (tet.south);
+                \draw[-{Triangle[open, length=2.4mm]}, thick, TetrisTeal] (tp.north) -- (tet.south);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 19: FACTORY METHOD CODE ====================
+\begin{frame}[fragile]{Factory Method: Đoạn mã hiện thực}{Thuật toán 7-Bag Randomizer sinh đối tượng Tetromino}
+\begin{lstlisting}[style=tetriscpp]
+class TetrominoFactory {
+private:
+    std::vector<PieceType> bag_;
+    std::deque<PieceType> previewQueue_;
+    std::mt19937 rng_{std::random_device{}()};
+
+    void refillBag() {
+        bag_ = {PieceType::I, PieceType::O, PieceType::T,
+                PieceType::S, PieceType::Z, PieceType::J, PieceType::L};
+        std::shuffle(bag_.begin(), bag_.end(), rng_); // Xao tron ngau nhien 7 khoi
+        for (PieceType t : bag_) previewQueue_.push_back(t);
+    }
+
+public:
+    std::unique_ptr<Tetromino> createNextPiece() {
+        if (previewQueue_.size() < 7) {
+            refillBag(); // Nap tui moi khi sap can hang doi
+        }
+        PieceType type = previewQueue_.front();
+        previewQueue_.pop_front();
+        switch (type) {
+            case PieceType::I: return std::make_unique<IPiece>();
+            case PieceType::O: return std::make_unique<OPiece>();
+            case PieceType::T: return std::make_unique<TPiece>();
+            // ... Cac khoi con lai S, Z, J, L
+        }
+    }
+};
+\end{lstlisting}
+\end{frame}

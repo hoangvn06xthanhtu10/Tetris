@@ -1,0 +1,133 @@
+\ProvidesPackage{beamerthemetetris}[2026/11/28 Custom Beamer Theme for Tetris OOP]
+
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{amssymb}
+\RequirePackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, shadows}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{listings}
+\RequirePackage{pifont}
+\RequirePackage{graphicx}
+
+% ==================== COLOR PALETTE (Matching Demo Slides & Guideline) ====================
+\definecolor{TetrisNavy}{HTML}{0D1526}
+\definecolor{TetrisDarkCard}{HTML}{1E293B}
+\definecolor{TetrisMidSlate}{HTML}{2B3A4E}
+\definecolor{TetrisSubBlue}{HTML}{7CC2E8}
+\definecolor{TetrisPrimaryBlue}{HTML}{0277BD}
+\definecolor{TetrisLightBlueBg}{HTML}{F0F7FF}
+\definecolor{TetrisGreen}{HTML}{15803D}
+\definecolor{TetrisLightGreenBg}{HTML}{F0FDF4}
+\definecolor{TetrisOrange}{HTML}{D97706}
+\definecolor{TetrisLightOrangeBg}{HTML}{FFFBEB}
+\definecolor{TetrisPurple}{HTML}{7E22CE}
+\definecolor{TetrisTeal}{HTML}{0F766E}
+\definecolor{TetrisRed}{HTML}{DC2626}
+\definecolor{CodeBg}{HTML}{F8FAFC}
+\definecolor{CodeFrame}{HTML}{CBD5E1}
+
+% Official 7 Tetromino Guideline Colors
+\definecolor{TetI}{HTML}{00E5FF}
+\definecolor{TetO}{HTML}{FFD600}
+\definecolor{TetT}{HTML}{AA00FF}
+\definecolor{TetS}{HTML}{00E676}
+\definecolor{TetZ}{HTML}{FF1744}
+\definecolor{TetJ}{HTML}{2979FF}
+\definecolor{TetL}{HTML}{FF9100}
+
+% ==================== BEAMER BASE CONFIGURATION ====================
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=8mm, text margin right=8mm}
+
+\setbeamercolor{structure}{fg=TetrisPrimaryBlue}
+\setbeamercolor{normal text}{fg=TetrisNavy, bg=white}
+\setbeamercolor{frametitle}{fg=white, bg=TetrisNavy}
+\setbeamercolor{framesubtitle}{fg=TetrisSubBlue}
+\setbeamercolor{itemize item}{fg=TetrisPrimaryBlue}
+\setbeamercolor{itemize subitem}{fg=TetrisPrimaryBlue}
+\setbeamercolor{enumerate item}{fg=white, bg=TetrisPrimaryBlue}
+
+\setbeamertemplate{itemize item}{\tikz[baseline=-0.6ex]\shade[ball color=TetrisPrimaryBlue] (0,0) circle (0.38ex);}
+\setbeamertemplate{itemize subitem}{\tikz[baseline=-0.5ex]\fill[TetrisPrimaryBlue] (0,0) circle (0.28ex);}
+\setbeamertemplate{enumerate items}[ball]
+
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\footnotesize, series=\mdseries}
+
+% ==================== FRAMETITLE BANNER ====================
+\setbeamertemplate{frametitle}{%
+    \nointerlineskip%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=1.18cm, dp=0.28cm, leftskip=8mm, rightskip=8mm]{frametitle}%
+        \usebeamerfont{frametitle}\insertframetitle\par%
+        \ifx\insertframesubtitle\@empty\else%
+            \vspace{1pt}{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle}%
+        \fi%
+    \end{beamercolorbox}%
+}
+
+% ==================== 3-COLUMN FOOTLINE ====================
+\setbeamercolor{footleft}{fg=white, bg=TetrisNavy}
+\setbeamercolor{footmid}{fg=white, bg=TetrisMidSlate}
+\setbeamercolor{footright}{fg=white, bg=TetrisNavy}
+
+\setbeamertemplate{footline}{%
+    \leavevmode%
+    \hbox{%
+        \begin{beamercolorbox}[wd=.33\paperwidth, ht=2.4ex, dp=1.0ex, leftskip=3mm]{footleft}%
+            \scriptsize\textbf{Game Tetris} -- Nhóm 81%
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.34\paperwidth, ht=2.4ex, dp=1.0ex, center]{footmid}%
+            \scriptsize GVHD: TS. Trần Ngọc Thăng%
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.33\paperwidth, ht=2.4ex, dp=1.0ex, right, rightskip=3mm]{footright}%
+            \scriptsize Trang \insertframenumber{} / \inserttotalframenumber%
+        \end{beamercolorbox}%
+    }%
+    \vskip0pt%
+}
+
+% ==================== TCOLORBOX FLOATING PILL CARDS ====================
+\newtcolorbox{tetrisbox}[2][]{%
+    enhanced,
+    colback=white,
+    colframe=TetrisNavy,
+    boxrule=0.9pt,
+    arc=2.6mm,
+    top=3.3mm,
+    bottom=1.6mm,
+    left=3.0mm,
+    right=3.0mm,
+    fonttitle=\bfseries\footnotesize,
+    coltitle=white,
+    colbacktitle=TetrisNavy,
+    attach boxed title to top left={xshift=3.2mm, yshift=-2.5mm},
+    boxed title style={arc=1.6mm, boxrule=0pt, top=0.8mm, bottom=0.8mm, left=2.2mm, right=2.2mm},
+    title={#2},
+    #1
+}
+
+% ==================== C++ LISTINGS STYLE (pdfLaTeX Safe) ====================
+\lstdefinestyle{tetriscpp}{
+    language=C++,
+    basicstyle=\ttfamily\fontsize{5.8pt}{6.5pt}\selectfont,
+    keywordstyle=\color{TetrisPurple}\bfseries,
+    commentstyle=\color{gray}\itshape,
+    stringstyle=\color{TetrisGreen},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    backgroundcolor=\color{CodeBg},
+    frame=single,
+    rulecolor=\color{CodeFrame},
+    tabsize=4,
+    showstringspaces=false,
+    breaklines=true,
+    xleftmargin=4mm,
+    framexleftmargin=3mm,
+    aboveskip=2pt,
+    belowskip=2pt,
+    morekeywords={override, unique_ptr, make_unique, nullptr, PieceType, mt19937, random_device, shuffle}
+}

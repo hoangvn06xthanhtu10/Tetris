@@ -1,0 +1,134 @@
+% ==================== SLIDE 23: REVIEW ROUND 1 ====================
+\begin{frame}{Rà soát Checklist kiểm thử lần 1}{Bảng tổng hợp kết quả nghiệm thu nội bộ đợt 1}
+    \vspace{0.10cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.53\textwidth}
+            {\scriptsize
+            \renewcommand{\arraystretch}{1.20}
+            \begin{tabular}{l c c c}
+                \toprule
+                \textbf{Nhóm kiểm thử} & \textbf{Tổng TC} & \textbf{Đạt} & \textbf{Tỷ lệ} \\
+                \midrule
+                1. Cơ chế rơi \& Di chuyển & 04 & 04 / 04 & \textcolor{TetrisGreen}{\textbf{100\%}} \\
+                2. Xoay SRS \& Va chạm     & 05 & 03 / 05 & \textcolor{TetrisOrange}{\textbf{60\%}} \\
+                3. Xóa dòng \& Ma trận     & 04 & 04 / 04 & \textcolor{TetrisGreen}{\textbf{100\%}} \\
+                4. Hold, Next, Ghost       & 04 & 03 / 04 & \textcolor{TetrisOrange}{\textbf{75\%}} \\
+                5. Điểm số \& Lưu file     & 04 & 04 / 04 & \textcolor{TetrisGreen}{\textbf{100\%}} \\
+                6. Vòng đời Game           & 04 & 04 / 04 & \textcolor{TetrisGreen}{\textbf{100\%}} \\
+                \midrule
+                \textbf{TỔNG CỘNG (Đợt 1)} & \textbf{25} & \textbf{22 / 25} & \textcolor{TetrisPrimaryBlue}{\textbf{88.0\%}} \\
+                \bottomrule
+            \end{tabular}
+            }
+            \vspace{0.18cm}
+            \begin{tetrisbox}[colback=TetrisLightGreenBg, colframe=TetrisGreen, colbacktitle=TetrisGreen!20!white, coltitle=TetrisGreen]{Điểm sáng đạt được}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.04cm}
+                    \item Core Game Loop 60 FPS mượt mà, quản lý bộ nhớ bằng \texttt{std::unique\_ptr} không rò rỉ.
+                    \item 2 Design Patterns (\textit{State, Factory}) vận hành ổn định, mã nguồn rõ ràng.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.44\textwidth}
+            \begin{tetrisbox}{Chỉ số đánh giá lần 1}
+                \centering
+                {\Huge\bfseries\color{TetrisPrimaryBlue} 88\%}\\[0.04cm]
+                {\scriptsize\bfseries Tỷ lệ hoàn thành đạt chuẩn đợt 1}\\[0.08cm]
+                \rule{0.9\linewidth}{0.4pt}\\[0.08cm]
+                \scriptsize
+                \begin{tabular}{l r}
+                    \textcolor{TetrisGreen}{\ding{51}} \textbf{Đạt hoàn toàn:} & 22 TCs (88\%) \\
+                    \textcolor{TetrisOrange}{$\blacktriangle$} \textbf{Đạt một phần:} & 02 TCs (8\%) \\
+                    \textcolor{TetrisRed}{\ding{55}} \textbf{Chưa đạt (Fail):} & 01 TC (4\%) \\
+                \end{tabular}
+            \end{tetrisbox}
+            \vspace{0.14cm}
+            \begin{tetrisbox}[colback=TetrisLightOrangeBg, colframe=TetrisOrange, colbacktitle=TetrisOrange!20!white, coltitle=TetrisOrange]{Trọng tâm cần khắc phục}
+                \scriptsize Lỗi tập trung vào bảng \textit{Wall Kick} riêng của khối thẳng \textbf{I}, đồng bộ \textit{Ghost Piece} và kênh âm thanh đơn luồng.
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 24: DEFECT ROOT CAUSE ANALYSIS ====================
+\begin{frame}{Phân tích lỗi tồn đọng qua rà soát lần 1}{Chi tiết 3 vấn đề kỹ thuật phát hiện được và nguyên nhân gốc rễ}
+    \vspace{0.12cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}{1. Lỗi xoay khối I sát tường (TC-06 -- \textcolor{TetrisRed}{\ding{55}})}
+                \scriptsize
+                \textbf{Hiện tượng:} Khối I khi ép sát tường biên bên phải bấm xoay bị khựng, không kích hoạt Wall Kick được.\\[0.06cm]
+                \textbf{Nguyên nhân:} Dùng chung bảng bù tọa độ (\textit{Offset Kick Table}) của khối $3 \times 3$ (T, S, Z, J, L) cho khối I ($4 \times 4$). Theo chuẩn SRS, khối I cần bảng offset 5 bước riêng biệt.
+            \end{tetrisbox}
+            \vspace{0.16cm}
+            \begin{tetrisbox}[colback=TetrisLightOrangeBg, colframe=TetrisOrange, colbacktitle=TetrisOrange!20!white, coltitle=TetrisOrange]{2. Trễ vị trí Ghost Piece (TC-15 -- $\blacktriangle$)}
+                \scriptsize
+                \textbf{Hiện tượng:} Khối Ghost bị lệch 1 frame khi người chơi giữ phím Soft Drop ở tốc độ cao.\\[0.06cm]
+                \textbf{Nguyên nhân:} Hàm tính tọa độ Ghost Piece đặt trong \texttt{render()} thay vì cập nhật đồng bộ ngay sau \texttt{move()} trong \texttt{onPieceMoved()}.
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightOrangeBg, colframe=TetrisOrange, colbacktitle=TetrisOrange!20!white, coltitle=TetrisOrange]{3. Ngắt kênh âm thanh khi xóa 4 dòng ($\blacktriangle$)}
+                \scriptsize
+                \textbf{Hiện tượng:} Âm thanh ăn mừng \textit{Tetris Clear} bị ngắt đột ngột nếu khối tiếp theo rơi xuống ngay tức thì.\\[0.06cm]
+                \textbf{Nguyên nhân:} \texttt{SoundManager} chỉ dùng 1 buffer âm thanh đơn luồng duy nhất cho toàn bộ SFX, khiến sự kiện mới ghi đè âm thanh cũ.
+            \end{tetrisbox}
+            \vspace{0.18cm}
+            \begin{tetrisbox}[colback=TetrisLightGreenBg, colframe=TetrisGreen, colbacktitle=TetrisGreen!20!white, coltitle=TetrisGreen]{Mức độ rủi ro chung}
+                \scriptsize Cả 3 lỗi đều thuộc tầng cài đặt chi tiết (\textit{Implementation details}), không ảnh hưởng đến kiến trúc hướng đối tượng tổng thể. \textbf{Khả năng khắc phục hoàn toàn: 100\%.}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 25: REMEDIATION & FINAL RC VERIFICATION ====================
+\begin{frame}{Kế hoạch khắc phục \& Nghiệm thu lần 2 (Final Release)}{Hoàn thiện 100\% các tiêu chí kiểm thử tự động cho bản đóng gói chính thức}
+    \vspace{0.12cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.50\textwidth}
+            \begin{tetrisbox}{Hành động kỹ thuật đã thực hiện}
+                \scriptsize
+                \begin{enumerate}
+                    \setlength{\itemsep}{0.10cm}
+                    \item \textbf{Cài đặt SRS Table riêng cho khối I:}
+                    \begin{itemize}
+                        \scriptsize
+                        \item Bổ sung \texttt{I\_KICK\_TABLE[8][5]} theo đặc tả Tetris Guideline 2009 (cả CW \& CCW).
+                        \item Kiểm tra tuần tự đủ 5 vị trí bù trước khi từ chối xoay.
+                    \end{itemize}
+                    \item \textbf{Đồng bộ hóa tức thì Ghost Piece:}
+                    \begin{itemize}
+                        \scriptsize
+                        \item Đưa \texttt{recalculateGhostY()} vào ngay trong \texttt{onPieceMoved()} (độ trễ = 0 frame).
+                    \end{itemize}
+                    \item \textbf{Nâng cấp Audio Pool đa kênh:}
+                    \begin{itemize}
+                        \scriptsize
+                        \item Cấp phát Pool \textbf{8 kênh \texttt{HWAVEOUT}} độc lập cho SFX + 1 kênh riêng cho BGM.
+                    \end{itemize}
+                \end{enumerate}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.46\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightBlueBg, colframe=TetrisPrimaryBlue, colbacktitle=TetrisPrimaryBlue!20!white, coltitle=TetrisPrimaryBlue]{Kết quả nghiệm thu lần 2 (Final RC)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.08cm}
+                    \item \textbf{Tỷ lệ Pass thực tế:} \textcolor{TetrisGreen}{\textbf{25/25 Test Cases (100.0\%)}}.
+                    \item \textbf{Hiệu năng thực tế:} 600 khung hình mô phỏng trong $< 100$ms, duy trì ổn định $60.0 \pm 0.5$ FPS.
+                    \item \textbf{Đóng gói sản phẩm:} Xuất bộ cài đặt chuẩn Windows \texttt{TetrisOOP\_Setup.exe} và gói mã nguồn \texttt{.zip}.
+                \end{itemize}
+            \end{tetrisbox}
+            \vspace{0.14cm}
+            \begin{tetrisbox}[colback=TetrisLightGreenBg, colframe=TetrisGreen, colbacktitle=TetrisGreen!20!white, coltitle=TetrisGreen]{Trạng thái hoàn thành (Status)}
+                \centering\footnotesize
+                {\bfseries\color{TetrisGreen} \ding{51} ĐẠT CHUẨN 100\% -- FINAL RELEASE}\\
+                {\scriptsize Sẵn sàng báo cáo nghiệm thu chính thức!}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}

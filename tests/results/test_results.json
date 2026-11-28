@@ -1,0 +1,32 @@
+{
+  "total": 25,
+  "passed": 25,
+  "passRate": 100.0,
+  "results": [
+    {"code": "TC-01", "passed": true, "durationMs": 2.09},
+    {"code": "TC-02", "passed": true, "durationMs": 2.14},
+    {"code": "TC-03", "passed": true, "durationMs": 1.08},
+    {"code": "TC-04", "passed": true, "durationMs": 0.01},
+    {"code": "TC-05", "passed": true, "durationMs": 0.00},
+    {"code": "TC-06", "passed": true, "durationMs": 0.03},
+    {"code": "TC-07", "passed": true, "durationMs": 0.02},
+    {"code": "TC-08", "passed": true, "durationMs": 0.02},
+    {"code": "TC-09", "passed": true, "durationMs": 0.01},
+    {"code": "TC-10", "passed": true, "durationMs": 1.20},
+    {"code": "TC-11", "passed": true, "durationMs": 1.09},
+    {"code": "TC-12", "passed": true, "durationMs": 0.02},
+    {"code": "TC-19", "passed": true, "durationMs": 1.20},
+    {"code": "TC-13", "passed": true, "durationMs": 0.02},
+    {"code": "TC-14", "passed": true, "durationMs": 0.00},
+    {"code": "TC-15", "passed": true, "durationMs": 0.01},
+    {"code": "TC-20", "passed": true, "durationMs": 0.09},
+    {"code": "TC-16", "passed": true, "durationMs": 1.07},
+    {"code": "TC-17", "passed": true, "durationMs": 20.09},
+    {"code": "TC-21", "passed": true, "durationMs": 1.05},
+    {"code": "TC-22", "passed": true, "durationMs": 5.61},
+    {"code": "TC-18", "passed": true, "durationMs": 18.10},
+    {"code": "TC-23", "passed": true, "durationMs": 4.20},
+    {"code": "TC-24", "passed": true, "durationMs": 1.75},
+    {"code": "TC-25", "passed": true, "durationMs": 123.77}
+  ]
+}

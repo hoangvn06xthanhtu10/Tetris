@@ -1,0 +1,83 @@
+% ==================== SLIDE 20: TESTING STRATEGY ====================
+\begin{frame}{Chiến lược kiểm thử}{Phương pháp luận \& Phân loại các nhóm kiểm thử tự động}
+    \vspace{0.15cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.49\textwidth}
+            \begin{tetrisbox}{Phương pháp kiểm thử áp dụng}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.12cm}
+                    \item \textbf{Unit Testing (Kiểm thử đơn vị):} Kiểm tra độc lập logic tính toán: Ma trận xoay khối, thuật toán quét đầy hàng, công thức điểm Combo \& B2B.
+                    \item \textbf{Integration Testing (Tích hợp):} Kiểm tra tương tác giữa \texttt{Board}, \texttt{TetrominoFactory}, \texttt{ScoreManager}, \texttt{SoundManager} và \texttt{GameEngine}.
+                    \item \textbf{Gameplay \& Boundary Testing:} Kiểm thử giá trị biên: Xoay khối \textbf{I} ép sát tường biên, Floor Kick áp đáy, Lock Delay 500ms, tràn đỉnh ma trận.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.47\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightBlueBg, colframe=TetrisPrimaryBlue, colbacktitle=TetrisPrimaryBlue!20!white, coltitle=TetrisPrimaryBlue]{Quy mô bộ Checklist (\texttt{TetrisTests.exe})}
+                \scriptsize
+                Bộ kiểm thử tự động gồm \textbf{6 nhóm} với tổng cộng \textbf{25 Test Cases} thực thi tự động:
+                \vspace{0.08cm}
+                \begin{enumerate}
+                    \setlength{\itemsep}{0.07cm}
+                    \item Nhóm 1: Cơ chế rơi \& Di chuyển (04 TCs)
+                    \item Nhóm 2: Hệ thống xoay SRS \& Wall Kick (05 TCs)
+                    \item Nhóm 3: Xử lý xóa dòng \& Ma trận (04 TCs)
+                    \item Nhóm 4: Tính năng Hold, Next, Ghost, 7-Bag (04 TCs)
+                    \item Nhóm 5: Hệ thống Điểm, Level \& Lưu file (04 TCs)
+                    \item Nhóm 6: Trạng thái Game, Audio Pool \& FPS (04 TCs)
+                \end{enumerate}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 21: CHECKLIST CORE GAMEPLAY ====================
+\begin{frame}{Checklist kiểm thử: Cơ chế cốt lõi (Core Gameplay)}{Nhóm 1 (Di chuyển \& Rơi) và Nhóm 2 (Xoay SRS \& Va chạm)}
+    \vspace{0.05cm}
+    {\scriptsize
+    \renewcommand{\arraystretch}{1.22}
+    \begin{tabular}{p{1.15cm} p{3.3cm} p{6.25cm} p{1.8cm}}
+        \toprule
+        \textbf{Mã TC} & \textbf{Hạng mục kiểm tra} & \textbf{Kết quả mong đợi (Expected Result)} & \textbf{Tiêu chuẩn} \\
+        \midrule
+        \textbf{TC-01} & Di chuyển Trái/Phải & Khối dịch chuyển đúng 1 ô, dừng lại khi chạm tường biên & Guideline \\
+        \textbf{TC-02} & Rơi mềm (Soft Drop) & Giữ phím $\downarrow$ giúp khối rơi nhanh gấp 10 lần bình thường & 60 FPS \\
+        \textbf{TC-03} & Rơi cứng (Hard Drop) & Bấm Space khối tiếp đất tức thì và khóa ngay lập tức & 0 delay \\
+        \textbf{TC-04} & Gia tốc rơi theo Level & Tốc độ rơi tăng đơn điệu theo công thức chuẩn khi lên cấp & Guideline \\
+        \midrule
+        \textbf{TC-05} & Xoay cơ bản (CW/CCW) & Khối xoay $90^\circ$ thuận/ngược quanh tâm chuẩn & SRS Matrix \\
+        \textbf{TC-06} & Xoay sát tường trái/phải & Khối tự bật ra 1--2 ô (\textit{Wall Kick}) kể cả khối thẳng I & SRS Kick Table \\
+        \textbf{TC-07} & Xoay áp đáy (Floor Kick) & Khối bật lên trên nếu có khoảng trống hợp lệ khi xoay & SRS Kick Table \\
+        \textbf{TC-08} & Va chạm khối cố định & Khối đang rơi không thể đè xuyên qua các khối đã cố định & Boundary \\
+        \textbf{TC-09} & Thời gian chờ khóa & Cho phép trượt khối 0.5s sau khi chạm đáy trước khi khóa & 500ms Timer \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{frame}
+
+% ==================== SLIDE 22: CHECKLIST ADVANCED & STORAGE ====================
+\begin{frame}{Checklist kiểm thử: Tính năng nâng cao \& Lưu trữ}{Nhóm 3 (Xóa hàng), Nhóm 4 (Hold/Next/Ghost), Nhóm 5 (Điểm/File) \& Nhóm 6 (Vòng đời)}
+    \vspace{0.04cm}
+    {\scriptsize
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{p{1.15cm} p{3.3cm} p{6.25cm} p{1.8cm}}
+        \toprule
+        \textbf{Mã TC} & \textbf{Hạng mục kiểm tra} & \textbf{Kết quả mong đợi (Expected Result)} & \textbf{Tiêu chuẩn} \\
+        \midrule
+        \textbf{TC-10} & Xóa 1, 2, 3 hàng & Hàng đầy biến mất, các hàng phía trên dồn xuống chính xác & Logic Lưới \\
+        \textbf{TC-11} & Xóa 4 hàng (Tetris!) & Hiển thị banner đặc biệt, cộng điểm thưởng lớn ($800 \times \text{Level}$) & Tetris Bonus \\
+        \textbf{TC-12} & Xóa hàng ngắt quãng & Các hàng không liền kề bị xóa, toàn bộ phần trên dồn đúng & Gravity Fall \\
+        \midrule
+        \textbf{TC-13} & Đổi khối (Hold Piece) & Đổi khối rơi với khối trong Hold; chỉ được dùng 1 lần/lượt & Anti-spam \\
+        \textbf{TC-14} & Hàng đợi xem trước (Next 3) & Hiển thị chính xác 3 khối tiếp theo theo thứ tự FIFO 7-Bag & FIFO Queue \\
+        \textbf{TC-15} & Khối chiếu bóng (Ghost) & Hình chiếu mờ đồng bộ tức thì vị trí tiếp đất (0-frame lag) & Real-time \\
+        \midrule
+        \textbf{TC-16} & Tăng cấp độ (Level Up) & Cứ mỗi 10 hàng xóa thành công, cấp độ tăng lên 1 & Level Formula \\
+        \textbf{TC-17} & Lưu điểm kỷ lục (JSON) & Điểm cao ghi vào \texttt{data/highscores.json} và tải lại chính xác & File I/O \\
+        \textbf{TC-18} & Xử lý Game Over \& States & Khối mới bị nghẽn $\rightarrow$ chuyển sang \texttt{GameOverState} (\& TC-19..25) & State Switch \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{frame}

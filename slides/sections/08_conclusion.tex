@@ -1,0 +1,100 @@
+% ==================== SLIDE 26: ACHIEVEMENTS SUMMARY ====================
+\begin{frame}{Tổng kết thành quả đạt được}{Đánh giá sự thành công của đề tài so với mục tiêu ban đầu}
+    \vspace{0.15cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}{Thành quả về mặt Kỹ thuật}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.12cm}
+                    \item \textbf{Cơ chế gameplay chuẩn mực:} Tái hiện trọn vẹn luật chơi \textit{Tetris Guideline} (SRS 5-step Kick, 7-Bag, Ghost Piece, Hold Queue, Combo \& B2B Score).
+                    \item \textbf{Kiến trúc OOP chuẩn mực:} Áp dụng nhuần nhuyễn 4 đặc trưng OOP kết hợp \textit{State Pattern} và \textit{Factory Method}, tuân thủ SOLID.
+                    \item \textbf{Hiệu năng \& Đóng gói:} Game Loop mượt 60 FPS, toàn bộ dữ liệu nằm gọn trong \texttt{data/}, kèm bộ cài \texttt{Setup.exe} độc lập.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightBlueBg, colframe=TetrisPrimaryBlue, colbacktitle=TetrisPrimaryBlue!20!white, coltitle=TetrisPrimaryBlue]{Bài học kinh nghiệm rút ra}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.12cm}
+                    \item \textbf{Thiết kế trước, code sau:} Việc phân rã chức năng (FDD) và dựng Class Diagram kỹ lưỡng giúp tiết kiệm hơn 40\% thời gian refactor.
+                    \item \textbf{Sức mạnh của Design Patterns:} Nhờ \textit{State Pattern}, việc bổ sung màn hình Pause, High Score và Game Over diễn ra độc lập, không làm xáo trộn vòng lặp chính.
+                    \item \textbf{Kiểm thử tự động sớm (Test Early):} Bộ 25 Test Cases tự động giúp phát hiện và xác minh triệt để lỗi Wall Kick khối I và kênh âm thanh.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 27: FUTURE ROADMAP ====================
+\begin{frame}{Định hướng phát triển tương lai}{Các tính năng nâng cao tiềm năng mở rộng từ kiến trúc OOP sẵn có}
+    \vspace{0.35cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.31\textwidth}
+            \begin{tetrisbox}{1. Đấu mạng 1v1}
+                \scriptsize
+                \textbf{Multiplayer Socket}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.08cm}
+                    \item Tích hợp giao thức mạng TCP/UDP Socket thời gian thực.
+                    \item Cơ chế ``Gửi rác'' (\textit{Garbage Lines}) sang đối thủ khi xóa Combo hoặc Tetris.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.32\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightBlueBg, colframe=TetrisPrimaryBlue, colbacktitle=TetrisPrimaryBlue!20!white, coltitle=TetrisPrimaryBlue]{2. AI Bot tự chơi}
+                \scriptsize
+                \textbf{Heuristic AI Agent}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.08cm}
+                    \item Áp dụng giải thuật đánh giá \textit{Pierre Dellacherie}.
+                    \item Tối ưu hàm mục tiêu theo độ cao cột, số lỗ hổng (\textit{holes}) và độ gồ ghề bề mặt.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.31\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightGreenBg, colframe=TetrisGreen, colbacktitle=TetrisGreen!20!white, coltitle=TetrisGreen]{3. Đồ họa 3D / Shaders}
+                \scriptsize
+                \textbf{Visual Effects}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.08cm}
+                    \item Tích hợp hệ thống hạt (\textit{Particle System}) khi Hard Drop và xóa dòng.
+                    \item Hậu kỳ ánh sáng Bloom Neon theo phong cách \textit{Tetris Effect}.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 28: THANK YOU & Q&A ====================
+{
+\setbeamercolor{background canvas}{bg=white}
+\begin{frame}[plain]
+    \vspace{1.25cm}
+    \begin{center}
+        {\LARGE\bfseries\color{TetrisNavy} CẢM ƠN THẦY CÔ VÀ CÁC BẠN}\\[0.25cm]
+        {\Large\bfseries\color{TetrisPrimaryBlue} ĐÃ LẮNG NGHE BÀI THUYẾT TRÌNH!}\\[0.75cm]
+
+        \begin{tcolorbox}[
+            enhanced,
+            width=0.72\textwidth,
+            colback=TetrisLightBlueBg!40!white,
+            colframe=TetrisNavy,
+            boxrule=1.1pt,
+            arc=3.2mm,
+            top=4mm, bottom=4mm,
+            halign=center
+        ]
+            {\large\bfseries\color{TetrisNavy} PHIÊN HỎI \& ĐÁP (Q \& A)}\\[0.15cm]
+            {\small\color{TetrisNavy} Nhóm sẵn sàng lắng nghe mọi câu hỏi và đóng góp ý kiến!}
+        \end{tcolorbox}
+
+        \vspace{1.15cm}
+        {\scriptsize\color{gray!85!black} \textbf{Nhóm 81:} Nguyễn Vũ Hoàng (202418903) -- Nguyễn Nhất Phong (202418959) \quad|\quad \textbf{GVHD:} TS. Trần Ngọc Thăng}
+    \end{center}
+\end{frame}
+}

@@ -1,0 +1,204 @@
+% ==================== SLIDE 11: FDD DIAGRAM ====================
+\begin{frame}{Sơ đồ phân rã chức năng (FDD)}{Cấu trúc chức năng đa tầng của trò chơi Tetris}
+    \vspace{0.15cm}
+    \centering
+    \begin{tikzpicture}[
+        scale=0.88, transform shape,
+        root/.style={rectangle, rounded corners=4pt, fill=TetrisNavy, text=white, font=\bfseries\small, minimum width=5.6cm, minimum height=0.85cm, drop shadow},
+        cat/.style={rectangle, rounded corners=3pt, fill=TetrisLightBlueBg, draw=TetrisPrimaryBlue, line width=0.9pt, text=TetrisNavy, font=\bfseries\scriptsize, minimum width=2.65cm, minimum height=0.72cm, align=center},
+        leaf/.style={rectangle, rounded corners=2.5pt, fill=white, draw=gray!60, line width=0.6pt, text=TetrisNavy, font=\scriptsize, minimum width=2.65cm, minimum height=0.62cm, align=center},
+        edge/.style={-{Latex[length=2mm]}, thick, TetrisPrimaryBlue},
+        subedge/.style={-{Latex[length=1.6mm]}, gray!75, semithick}
+    ]
+        \node[root] (root) at (0, 0) {HỆ THỐNG GAME TETRIS OOP};
+
+        \node[cat] (c1) at (-5.8, -1.55) {1. Quản lý Game};
+        \node[cat] (c2) at (-2.9, -1.55) {2. Cơ chế Gameplay};
+        \node[cat] (c3) at (0.0,  -1.55) {3. Bảng chơi (Board)};
+        \node[cat] (c4) at (2.9,  -1.55) {4. Điểm \& Level};
+        \node[cat] (c5) at (5.8,  -1.55) {5. UI \& Audio};
+
+        \foreach \target in {c1,c2,c3,c4,c5} {
+            \draw[edge] (root.south) -- ++(0,-0.45) -| (\target.north);
+        }
+
+        % Col 1
+        \node[leaf] (c1a) at (-5.8, -2.65) {Menu \& Bắt đầu};
+        \node[leaf] (c1b) at (-5.8, -3.50) {Tạm dừng (Pause)};
+        \node[leaf] (c1c) at (-5.8, -4.35) {Game Over \& Reset};
+        \draw[subedge] (c1) -- (c1a); \draw[subedge] (c1a) -- (c1b); \draw[subedge] (c1b) -- (c1c);
+
+        % Col 2
+        \node[leaf] (c2a) at (-2.9, -2.65) {Sinh khối 7-Bag};
+        \node[leaf] (c2b) at (-2.9, -3.50) {Di chuyển \& Rơi};
+        \node[leaf] (c2c) at (-2.9, -4.35) {Xoay SRS + Kick};
+        \draw[subedge] (c2) -- (c2a); \draw[subedge] (c2a) -- (c2b); \draw[subedge] (c2b) -- (c2c);
+
+        % Col 3
+        \node[leaf] (c3a) at (0.0, -2.65) {Lưới ma trận $10 \times 20$};
+        \node[leaf] (c3b) at (0.0, -3.50) {Kiểm tra va chạm};
+        \node[leaf] (c3c) at (0.0, -4.35) {Xóa \& Dồn hàng};
+        \draw[subedge] (c3) -- (c3a); \draw[subedge] (c3a) -- (c3b); \draw[subedge] (c3b) -- (c3c);
+
+        % Col 4
+        \node[leaf] (c4a) at (2.9, -2.65) {Tính điểm Combo};
+        \node[leaf] (c4b) at (2.9, -3.50) {Tăng Level \& Tốc độ};
+        \node[leaf] (c4c) at (2.9, -4.35) {Lưu trữ High Score};
+        \draw[subedge] (c4) -- (c4a); \draw[subedge] (c4a) -- (c4b); \draw[subedge] (c4b) -- (c4c);
+
+        % Col 5
+        \node[leaf] (c5a) at (5.8, -2.65) {Render Lưới \& Ghost};
+        \node[leaf] (c5b) at (5.8, -3.50) {Bảng Hold \& Next};
+        \node[leaf] (c5c) at (5.8, -4.35) {Audio Pool 8 kênh};
+        \draw[subedge] (c5) -- (c5a); \draw[subedge] (c5a) -- (c5b); \draw[subedge] (c5b) -- (c5c);
+    \end{tikzpicture}
+\end{frame}
+
+% ==================== SLIDE 12: UML CLASS DIAGRAM ====================
+\begin{frame}{Biểu đồ lớp UML (Class Diagram)}{Thiết kế Kiến trúc Đối tượng chuẩn OOP}
+    \centering
+    \begin{tikzpicture}[
+        scale=0.67, transform shape,
+        umlclass/.style={rectangle, draw=TetrisNavy, rounded corners=2pt, fill=white, font=\scriptsize, inner sep=0pt, drop shadow},
+        umlintf/.style={rectangle, draw=TetrisPurple, rounded corners=2pt, fill=white, font=\scriptsize, inner sep=0pt, drop shadow},
+        umlfact/.style={rectangle, draw=TetrisTeal, rounded corners=2pt, fill=white, font=\scriptsize, inner sep=0pt, drop shadow}
+    ]
+        % Board
+        \node[umlclass] (board) at (-6.3, 1.55) {
+            \begin{tabular}{l}
+                \multicolumn{1}{c}{\cellcolor{TetrisNavy}\textcolor{white}{\textbf{Board}}} \\ \hline
+                \texttt{- grid: int[20][10]} \\
+                \texttt{- currentPiece: Tetromino*} \\
+                \texttt{- holdPiece: Tetromino*} \\ \hline
+                \texttt{+ checkCollision(): bool} \\
+                \texttt{+ mergePiece(): void} \\
+                \texttt{+ clearFullLines(): int}
+            \end{tabular}
+        };
+
+        % GameEngine
+        \node[umlclass] (engine) at (-0.2, 1.55) {
+            \begin{tabular}{l}
+                \multicolumn{1}{c}{\cellcolor{TetrisNavy}\textcolor{white}{\textbf{GameEngine}}} \\ \hline
+                \texttt{- board: Board} \\
+                \texttt{- scoreMgr: ScoreManager} \\
+                \texttt{- soundMgr: SoundManager} \\
+                \texttt{- currentState: GameState*} \\ \hline
+                \texttt{+ run(): void} \\
+                \texttt{+ processInput(): void} \\
+                \texttt{+ changeState(s: GameState*): void}
+            \end{tabular}
+        };
+
+        % GameState Interface
+        \node[umlintf] (state) at (6.2, 1.65) {
+            \begin{tabular}{l}
+                \multicolumn{1}{c}{\cellcolor{TetrisPurple}\textcolor{white}{\textbf{$\ll$interface$\gg$ GameState}}} \\ \hline
+                \texttt{+ handleInput(e: GameEngine\&): void} \\
+                \texttt{+ update(e: GameEngine\&, dt: float): void} \\
+                \texttt{+ render(e: GameEngine\&): void}
+            \end{tabular}
+        };
+
+        % Concrete Game States
+        \node[rectangle, rounded corners=3pt, draw=TetrisPurple, fill=TetrisPurple!6!white, align=center, font=\scriptsize, inner sep=5pt] (cstates) at (6.2, -1.05) {
+            \textbf{Concrete Game States}\\
+            \textit{MenuState, PlayingState, PauseState,}\\
+            \textit{HighScoreState, GameOverState}
+        };
+
+        % ScoreManager
+        \node[umlclass] (score) at (-6.3, -2.35) {
+            \begin{tabular}{l}
+                \multicolumn{1}{c}{\cellcolor{TetrisNavy}\textcolor{white}{\textbf{ScoreManager}}} \\ \hline
+                \texttt{- score, linesCleared, currentLevel: int} \\ \hline
+                \texttt{+ addLines(lines: int): int} \\
+                \texttt{+ getDropSpeed(): float} \\
+                \texttt{+ saveHighScore(): bool}
+            \end{tabular}
+        };
+
+        % Abstract Tetromino
+        \node[umlintf] (tetro) at (-0.2, -1.85) {
+            \begin{tabular}{l}
+                \multicolumn{1}{c}{\cellcolor{TetrisPurple}\textcolor{white}{\textbf{$\ll$abstract$\gg$ Tetromino}}} \\ \hline
+                \texttt{\# x, y, rotationState: int} \\
+                \texttt{\# shape: int[4][4]; color: Color} \\ \hline
+                \texttt{+ move(dx: int, dy: int): void} \\
+                \texttt{+ rotateCW() / rotateCCW(): void}
+            \end{tabular}
+        };
+
+        % Concrete Pieces
+        \node[rectangle, rounded corners=3pt, draw=TetrisPurple, fill=TetrisPurple!6!white, align=center, font=\scriptsize, inner sep=4pt] (cpieces) at (-0.2, -4.15) {
+            \textbf{7 Concrete Subclasses:}\\
+            \textit{IPiece, OPiece, TPiece, SPiece, ZPiece, JPiece, LPiece}
+        };
+
+        % TetrominoFactory
+        \node[umlfact] (factory) at (6.2, -3.55) {
+            \begin{tabular}{l}
+                \multicolumn{1}{c}{\cellcolor{TetrisTeal}\textcolor{white}{\textbf{TetrominoFactory}}} \\ \hline
+                \texttt{- bag: vector<PieceType>} \\
+                \texttt{- rng: std::mt19937} \\ \hline
+                \texttt{+ refillBag(): void} \\
+                \texttt{+ createNextPiece(): Tetromino*}
+            \end{tabular}
+        };
+
+        % Relationships
+        \draw[-{Diamond[length=2.8mm, width=2mm]}, thick] (board.east) -- node[above, font=\scriptsize]{1 owns} (engine.west);
+        \draw[-{Latex[length=2.2mm]}, thick] (engine.east) -- node[above, font=\scriptsize]{delegates} (state.west);
+        \draw[-{Triangle[open, length=2.8mm, width=2.4mm]}, thick, TetrisPurple] (cstates.north) -- (state.south);
+        \draw[-{Triangle[open, length=2.8mm, width=2.4mm]}, thick, TetrisPurple] (cpieces.north) -- (tetro.south);
+        \draw[-{Latex[length=2.2mm]}, thick] (board.south) -- node[left, font=\scriptsize]{tracks} (score.north);
+        \draw[-{Latex[length=2.2mm]}, thick] (board.south east) -- node[above right, font=\scriptsize]{controls} (tetro.north west);
+        \draw[-{Latex[length=2.2mm]}, dashed, thick, TetrisTeal] (factory.west) -- node[above, font=\scriptsize]{creates} ([yshift=-3mm]tetro.east);
+    \end{tikzpicture}
+\end{frame}
+
+% ==================== SLIDE 13: 4 OOP PILLARS ====================
+\begin{frame}{Hiện thực hóa 4 đặc trưng OOP}{Cách thức áp dụng triệt để nguyên lý Lập trình Hướng đối tượng}
+    \vspace{0.12cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}{1. Đóng gói (Encapsulation)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.06cm}
+                    \item Ma trận \texttt{grid\_[20][10]} được che giấu hoàn toàn (\texttt{private}).
+                    \item Các lớp ngoài chỉ tương tác qua giao diện kiểm soát: \texttt{checkCollision()}, \texttt{mergePiece()}, \texttt{clearFullLines()}.
+                \end{itemize}
+            \end{tetrisbox}
+            \vspace{0.16cm}
+            \begin{tetrisbox}{2. Kế thừa (Inheritance)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.06cm}
+                    \item Lớp cơ sở trừu tượng \texttt{Tetromino} định nghĩa thuộc tính chung ($x, y$, màu sắc, hướng xoay).
+                    \item 7 lớp con (\texttt{IPiece, TPiece...}) tái sử dụng logic dịch chuyển và khởi tạo hình dáng riêng.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}{3. Đa hình (Polymorphism)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.06cm}
+                    \item \texttt{GameEngine} gọi \texttt{currentState\_->update(*this, dt)} mà không cần phân nhánh theo từng màn hình.
+                    \item Đa hình xoay khối: \texttt{IPiece} xoay $4 \times 4$, \texttt{OPiece} bất biến, nhóm $3 \times 3$ xoay chuẩn tâm SRS.
+                \end{itemize}
+            \end{tetrisbox}
+            \vspace{0.16cm}
+            \begin{tetrisbox}{4. Trừu tượng (Abstraction)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.06cm}
+                    \item Giao diện \texttt{GameState} và lớp \texttt{Tetromino} trừu tượng hóa toàn bộ hành vi cốt lõi.
+                    \item Che giấu giải thuật sinh ngẫu nhiên 7-Bag đằng sau \texttt{TetrominoFactory}.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}

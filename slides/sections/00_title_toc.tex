@@ -1,0 +1,122 @@
+% ==================== SLIDE 1: TITLE PAGE ====================
+{
+\setbeamercolor{background canvas}{bg=TetrisNavy}
+\begin{frame}[plain]
+    \begin{tikzpicture}[remember picture, overlay]
+        % 7-segment Guideline color bar along top edge
+        \pgfmathsetlengthmacro{\segw}{\paperwidth/7}
+        \fill[TetI] (current page.north west) rectangle ++(\segw, -0.22cm);
+        \fill[TetO] ([xshift=1*\segw]current page.north west) rectangle ++(\segw, -0.22cm);
+        \fill[TetT] ([xshift=2*\segw]current page.north west) rectangle ++(\segw, -0.22cm);
+        \fill[TetS] ([xshift=3*\segw]current page.north west) rectangle ++(\segw, -0.22cm);
+        \fill[TetZ] ([xshift=4*\segw]current page.north west) rectangle ++(\segw, -0.22cm);
+        \fill[TetJ] ([xshift=5*\segw]current page.north west) rectangle ++(\segw, -0.22cm);
+        \fill[TetL] ([xshift=6*\segw]current page.north west) rectangle ++(\segw, -0.22cm);
+
+        % Subtle decorative background silhouette blocks
+        \fill[white, opacity=0.03] ([xshift=11.0cm, yshift=-1.0cm]current page.north west) rectangle ++(1.5cm, -1.5cm);
+        \fill[white, opacity=0.03] ([xshift=6.0cm, yshift=-2.1cm]current page.north west) rectangle ++(1.4cm, -1.4cm);
+        \fill[white, opacity=0.03] ([xshift=12.0cm, yshift=-6.0cm]current page.north west) rectangle ++(1.5cm, -0.8cm);
+    \end{tikzpicture}
+
+    \vspace{0.95cm}
+    \begin{center}
+        {\small\bfseries\color{TetI!75!white} BÁO CÁO TIẾN ĐỘ \& NGHIỆM THU ĐỒ ÁN OOP}\\[0.28cm]
+        {\LARGE\bfseries\color{white} PHÁT TRIỂN SẢN PHẨM TRÒ CHƠI TETRIS}\\[0.22cm]
+        {\normalsize\bfseries\color{TetL} Ứng dụng Nguyên lý Lập trình Hướng đối tượng \& Design Patterns}\\[0.48cm]
+
+        \begin{tcolorbox}[
+            enhanced,
+            width=0.90\textwidth,
+            colback=TetrisMidSlate!90!black,
+            colframe=TetrisSubBlue,
+            boxrule=1.2pt,
+            arc=3.5mm,
+            top=3.2mm, bottom=3.2mm, left=3mm, right=3mm,
+            halign=center
+        ]
+            \color{white}\footnotesize
+            {\small\textbf{Môn học:} Lập trình Hướng đối tượng (OOP) \quad|\quad \textbf{Lớp / Nhóm:} \textbf{Nhóm 81}}\\[0.18cm]
+            {\small\textbf{Sinh viên thực hiện:}}\\[0.08cm]
+            \textbf{Nguyễn Vũ Hoàng} (MSSV: 202418903) \ -- \ \textbf{Nguyễn Nhất Phong} (MSSV: 202418959)\\[0.18cm]
+            {\small\textbf{Giảng viên hướng dẫn:} \textbf{TS. Trần Ngọc Thăng}}
+        \end{tcolorbox}
+
+        \vspace{0.42cm}
+        {\scriptsize\color{white!65!TetrisNavy} Định dạng tài liệu LaTeX Beamer 16:9 -- Phù hợp trình chiếu máy chiếu \& màn hình hội nghị}
+    \end{center}
+\end{frame}
+}
+
+% ==================== SLIDE 2: TABLE OF CONTENTS ====================
+\begin{frame}{Mục lục nội dung}{Cấu trúc bài thuyết trình sản phẩm Game Tetris}
+    \vspace{0.2cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.52\textwidth}
+            \begin{enumerate}
+                \setlength{\itemsep}{0.36cm}
+                \item {\large\color{TetrisPrimaryBlue} Tổng quan dự án}
+                \item {\large\color{TetrisPrimaryBlue} Khảo sát \& Nghiên cứu}
+                \item {\large\color{TetrisPrimaryBlue} Phân tích hệ thống}
+                \item {\large\color{TetrisPrimaryBlue} Thiết kế giao diện}
+            \end{enumerate}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{enumerate}
+                \setcounter{enumi}{4}
+                \setlength{\itemsep}{0.36cm}
+                \item {\large\color{TetrisPrimaryBlue} Cài đặt \& Design Patterns}
+                \item {\large\color{TetrisPrimaryBlue} Kiểm thử sản phẩm}
+                \item {\large\color{TetrisPrimaryBlue} Rà soát \& Tự đánh giá}
+                \item {\large\color{TetrisPrimaryBlue} Tổng kết \& Hướng phát triển}
+            \end{enumerate}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 3: REPORT AGENDA ====================
+\begin{frame}{Nội dung báo cáo}{Chương trình thuyết trình đồ án OOP}
+    \vspace{0.25cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}{Phần 1: Khởi động \& Thiết kế}
+                \small
+                \begin{enumerate}
+                    \setlength{\itemsep}{0.22cm}
+                    \item \textbf{Tổng quan đề tài:} Bối cảnh \& Mục tiêu
+                    \item \textbf{Khảo sát:} 4 Output khảo sát chuẩn
+                    \item \textbf{Phân tích:}
+                    \begin{itemize}
+                        \footnotesize
+                        \item Sơ đồ phân rã chức năng (FDD)
+                        \item Biểu đồ lớp UML (Class Diagram)
+                    \end{itemize}
+                    \item \textbf{Thiết kế:} Giao diện \& Luồng tương tác
+                \end{enumerate}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}{Phần 2: Cài đặt \& Đánh giá}
+                \small
+                \begin{enumerate}
+                    \setcounter{enumi}{4}
+                    \setlength{\itemsep}{0.22cm}
+                    \item \textbf{Cài đặt:} 02 Design Patterns cốt lõi
+                    \begin{itemize}
+                        \footnotesize
+                        \item \textit{State Pattern} (Vòng đời trò chơi)
+                        \item \textit{Factory Method} (7-Bag Randomizer)
+                    \end{itemize}
+                    \item \textbf{Kiểm thử:} Bộ 25 Test Cases tự động
+                    \item \textbf{Rà soát \& Tự đánh giá:}
+                    \begin{itemize}
+                        \footnotesize
+                        \item Phân tích lỗi \& Nghiệm thu 25/25
+                    \end{itemize}
+                    \item \textbf{Tổng kết \& Demo sản phẩm}
+                \end{enumerate}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}

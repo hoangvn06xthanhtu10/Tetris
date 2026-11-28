@@ -1,0 +1,86 @@
+% ==================== SLIDE 4: PROJECT OVERVIEW ====================
+\begin{frame}{Tổng quan đề tài}{Bối cảnh và động lực lựa chọn Game Tetris}
+    \vspace{0.1cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.55\textwidth}
+            {\small\bfseries Tại sao chọn Tetris cho đồ án Lập trình Hướng đối tượng?}
+            \vspace{0.15cm}
+            \begin{itemize}
+                \footnotesize
+                \setlength{\itemsep}{0.22cm}
+                \item \textbf{Độ phức tạp logic lý tưởng:} Quản lý ma trận lưới 2D ($10 \times 20$), phát hiện va chạm đa chiều, quay khối theo chuẩn SRS (\textit{Super Rotation System}).
+                \item \textbf{Đất diễn hoàn hảo cho OOP:} Áp dụng trọn vẹn 4 tính chất: Đóng gói, Kế thừa, Đa hình và Trừu tượng hóa đối với 7 loại khối (\textit{Tetrominoes}).
+                \item \textbf{Mô hình hóa Design Pattern:} Xử lý mượt mà chuyển đổi trạng thái (\textit{State Pattern}) và cơ chế sinh khối công bằng (\textit{Factory Method / 7-Bag}).
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.42\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightBlueBg, colframe=TetrisPrimaryBlue, colbacktitle=TetrisPrimaryBlue!20!white, coltitle=TetrisPrimaryBlue]{Mục tiêu sản phẩm}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.10cm}
+                    \item \textbf{Tương thích:} Đạt chuẩn \textit{Tetris Guideline} (màu sắc, cơ chế xoay SRS, túi 7 khối).
+                    \item \textbf{Hiệu năng:} Game Loop chạy ổn định 60 FPS, không giật lag.
+                    \item \textbf{Kiến trúc:} Code sạch, module hóa, tuân thủ nguyên lý \textbf{SOLID}.
+                \end{itemize}
+            \end{tetrisbox}
+            \vspace{0.12cm}
+            \begin{tetrisbox}[colback=TetrisLightGreenBg, colframe=TetrisGreen, colbacktitle=TetrisGreen!20!white, coltitle=TetrisGreen]{Công nghệ sử dụng}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.06cm}
+                    \item \textbf{Ngôn ngữ:} C++20 (OOP Core, STL)
+                    \item \textbf{Đồ họa \& Audio:} Direct2D / DirectWrite / WinMM 8-Channel
+                    \item \textbf{Build \& Đóng gói:} CMake, MSVC, Inno Setup
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 5: TEAM INFORMATION ====================
+\begin{frame}{Thông tin nhóm thực hiện}{Nhóm 81 -- Phân công vai trò \& Nhiệm vụ đồ án}
+    \vspace{0.02cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}{Thành viên nhóm 81}
+                \scriptsize
+                \textbf{1. Nguyễn Vũ Hoàng} (MSSV: \texttt{202418903}) -- Nhóm trưởng
+                \begin{itemize}
+                    \setlength{\itemsep}{0.01cm}
+                    \item Thiết kế kiến trúc tổng thể \& Class Diagram.
+                    \item Cài đặt \textit{State Pattern} \& Game Engine Loop.
+                    \item Xử lý va chạm ma trận $10 \times 20$ \& Xóa dòng.
+                \end{itemize}
+                \vspace{0.04cm}
+                \textbf{2. Nguyễn Nhất Phong} (MSSV: \texttt{202418959}) -- Lead Dev / QA
+                \begin{itemize}
+                    \setlength{\itemsep}{0.01cm}
+                    \item Cài đặt \textit{Factory Method} \& 7-Bag Randomizer.
+                    \item Thiết kế giao diện Direct2D UI/UX \& Multi-Audio.
+                    \item Xây dựng bộ 25 Test Cases tự động \& Đóng gói.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightBlueBg, colframe=TetrisPrimaryBlue, colbacktitle=TetrisPrimaryBlue!20!white, coltitle=TetrisPrimaryBlue]{Giảng viên hướng dẫn}
+                \centering\footnotesize
+                {\normalsize\bfseries TS. Trần Ngọc Thăng}\\[0.06cm]
+                \textit{Bộ môn Kỹ thuật Phần mềm / CNTT}\\[0.1cm]
+                \rule{0.88\linewidth}{0.4pt}\\[0.08cm]
+                \scriptsize Định hướng học thuật, giám sát các mốc tiến độ (milestones), đánh giá chất lượng kiến trúc hướng đối tượng và nghiệm thu sản phẩm.
+            \end{tetrisbox}
+            \vspace{0.12cm}
+            \begin{tetrisbox}[colback=TetrisLightGreenBg, colframe=TetrisGreen, colbacktitle=TetrisGreen!20!white, coltitle=TetrisGreen]{Phương pháp phối hợp nhóm}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.06cm}
+                    \item \textbf{Mô hình làm việc:} Agile Scrum thu nhỏ (Sprint 1 tuần).
+                    \item \textbf{Quản lý mã nguồn:} Git Flow (\texttt{main}, \texttt{develop}, \texttt{feature/*}).
+                    \item \textbf{Code Review:} Kiểm thử tự động 100\% trước khi hợp nhất.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}

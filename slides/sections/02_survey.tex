@@ -1,0 +1,186 @@
+% ==================== SLIDE 6: SURVEY PROCESS ====================
+\begin{frame}{Quy trình khảo sát}{Tổng quan 4 đầu ra (Outputs) chuẩn Kỹ nghệ phần mềm}
+    \vspace{0.15cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}{Output 1: Khảo sát hiện trạng}
+                \scriptsize
+                \textbf{Phân tích đối thủ \& Benchmarking}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.06cm}
+                    \item Phân tích các phiên bản kinh điển \& hiện đại.
+                    \item Rút ra các quy chuẩn \textit{Tetris Guideline}.
+                \end{itemize}
+            \end{tetrisbox}
+            \vspace{0.18cm}
+            \begin{tetrisbox}{Output 2: Chân dung \& Nhu cầu}
+                \scriptsize
+                \textbf{User Personas \& Survey Data}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.06cm}
+                    \item 2 nhóm người dùng chính (Casual vs Core).
+                    \item Dữ liệu khảo sát thị hiếu thực tế ($N = 65$).
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}{Output 3: Đặc tả yêu cầu (SRS)}
+                \scriptsize
+                \textbf{Functional \& Non-Functional Spec}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.06cm}
+                    \item 7 yêu cầu chức năng cốt lõi (FR-01..FR-07).
+                    \item 4 yêu cầu phi chức năng khắt khe (NFR-01..NFR-04).
+                \end{itemize}
+            \end{tetrisbox}
+            \vspace{0.18cm}
+            \begin{tetrisbox}{Output 4: Khả thi \& Phạm vi}
+                \scriptsize
+                \textbf{Feasibility \& Scope Baseline}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.06cm}
+                    \item Đánh giá khả thi kỹ thuật, thời gian \& nguồn lực.
+                    \item Ma trận phạm vi dự án (MVP vs Mở rộng).
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 7: OUTPUT 1 BENCHMARKING ====================
+\begin{frame}{Output 1: Khảo sát hiện trạng}{So sánh các phiên bản Tetris tiêu biểu trên thị trường}
+    \vspace{0.05cm}
+    {\scriptsize
+    \renewcommand{\arraystretch}{1.20}
+    \begin{tabular}{p{2.5cm} p{2.9cm} p{3.2cm} p{3.7cm}}
+        \toprule
+        \textbf{Tiêu chí} & \textbf{NES Tetris (1989)} & \textbf{Tetris.com (Web)} & \textbf{Sản phẩm Đề xuất (OOP)} \\
+        \midrule
+        \textbf{Cơ chế sinh khối} & Random thuần (dễ hạn hán khối I) & Túi 7 khối (7-Bag Randomizer) & \textbf{Túi 7 khối (7-Bag Randomizer)} \\
+        \textbf{Hệ thống xoay} & Xoay thô (không có Wall Kick) & Chuẩn SRS (\textit{Super Rotation System}) & \textbf{Chuẩn SRS + Wall Kick 5 bước} \\
+        \textbf{Hỗ trợ người chơi} & Không Ghost / Không Hold & Có Ghost Piece, Hold Queue & \textbf{Ghost Piece + Hold + 3 Next} \\
+        \textbf{Tốc độ \& Đồ họa} & Đồ họa 8-bit, 60Hz CRT & Đồ họa Web Canvas mượt & \textbf{Modern Cyberpunk, 60 FPS} \\
+        \textbf{Mục tiêu mã nguồn} & Hợp ngữ cổ điển & Đóng kín mã nguồn & \textbf{Mã nguồn mở C++ OOP, SOLID} \\
+        \bottomrule
+    \end{tabular}
+    }
+    \vspace{0.22cm}
+    \begin{tetrisbox}[colback=TetrisLightBlueBg, colframe=TetrisPrimaryBlue, colbacktitle=TetrisPrimaryBlue!20!white, coltitle=TetrisPrimaryBlue]{Kết luận từ Output 1}
+        \scriptsize Trò chơi tuân thủ \textbf{Tetris Guideline hiện đại} (7-Bag, SRS, Ghost Piece, Hold) để mang lại cảm giác điều khiển chuẩn mực, công bằng, đồng thời tận dụng mô hình OOP để module hóa từng tính năng.
+    \end{tetrisbox}
+\end{frame}
+
+% ==================== SLIDE 8: OUTPUT 2 USER PERSONAS ====================
+\begin{frame}{Output 2: Khảo sát người dùng \& Chân dung}{User Personas và Bảng kết quả khảo sát thực tế ($N = 65$)}
+    \vspace{0.15cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}{Chân dung người dùng (Personas)}
+                \scriptsize
+                \textbf{1. Casual Gamer (Sinh viên / NVVP):}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.05cm}
+                    \item \textit{Mục tiêu:} Giải trí ngắn 10--15 phút.
+                    \item \textit{Mong đợi:} Phím bấm trực quan, có Ghost Piece hỗ trợ căn vị trí, giao diện đẹp mắt.
+                \end{itemize}
+                \vspace{0.12cm}
+                \textbf{2. Speedrunner / Hardcore:}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.05cm}
+                    \item \textit{Mục tiêu:} Thử thách tốc độ, đạt điểm kỷ lục.
+                    \item \textit{Mong đợi:} Không trễ phím (Input Lag $< 16$ms), Hard drop lập tức, túi 7 khối công bằng.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightBlueBg, colframe=TetrisPrimaryBlue, colbacktitle=TetrisPrimaryBlue!20!white, coltitle=TetrisPrimaryBlue]{Dữ liệu khảo sát người dùng}
+                \scriptsize
+                Khảo sát trực tuyến 65 người chơi về các tính năng mong muốn nhất:
+                \vspace{0.08cm}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.10cm}
+                    \item \textbf{92\%} yêu cầu có \textit{Ghost Piece} (hình chiếu vị trí rơi).
+                    \item \textbf{86\%} đánh giá \textit{Độ mượt mà \& không trễ phím} là yếu tố sống còn.
+                    \item \textbf{78\%} muốn có tính năng \textit{Hold Piece} (giữ lại 1 khối cho tình huống khẩn cấp).
+                    \item \textbf{65\%} muốn lưu điểm kỷ lục nội bộ (\textit{High Score Leaderboard}).
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 9: OUTPUT 3 SRS ====================
+\begin{frame}{Output 3: Đặc tả yêu cầu phần mềm sơ bộ (SRS)}{Phân loại Yêu cầu chức năng (FR) và Phi chức năng (NFR)}
+    \vspace{0.12cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.51\textwidth}
+            \begin{tetrisbox}{Yêu cầu chức năng (Functional - FR)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.06cm}
+                    \item \textbf{FR-01 (Ma trận chơi):} Lưới $10 \times 20$ ô, kiểm soát trạng thái trống/đầy.
+                    \item \textbf{FR-02 (Tetrominoes):} Đầy đủ 7 khối chuẩn (I, J, L, O, S, T, Z) với màu quy ước.
+                    \item \textbf{FR-03 (Chuyển động):} Trái/phải, Soft drop, Hard drop, xoay chuẩn SRS.
+                    \item \textbf{FR-04 (Xử lý hàng):} Quét đầy, xóa 1--4 hàng đồng thời, tính điểm Combo.
+                    \item \textbf{FR-05 (Hold \& Next):} Giữ khối hiện tại và xem trước 3 khối tiếp theo.
+                    \item \textbf{FR-06 (Thăng cấp):} Tăng Level sau mỗi 10 dòng xóa, tăng gia tốc rơi.
+                    \item \textbf{FR-07 (Lưu trữ):} Lưu bảng điểm cao \& cấu hình vào thư mục \texttt{data/} cục bộ.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.45\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightOrangeBg, colframe=TetrisOrange, colbacktitle=TetrisOrange!20!white, coltitle=TetrisOrange]{Yêu cầu phi chức năng (NFR)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.12cm}
+                    \item \textbf{NFR-01 (Hiệu năng):} Tốc độ khung hình tối thiểu 60 FPS ổn định, không tụt khung hình khi xóa nhiều hàng.
+                    \item \textbf{NFR-02 (Thời gian phản hồi):} Độ trễ xử lý phím bấm $< 16$ms (1 khung hình).
+                    \item \textbf{NFR-03 (Tài nguyên):} Tiêu thụ RAM $< 150$ MB, giải phóng bộ nhớ sạch khi tắt game.
+                    \item \textbf{NFR-04 (Kiến trúc mã):} Tuân thủ nghiêm ngặt OOP và SOLID, độ ghép nối thấp (\textit{Loose coupling}).
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 10: OUTPUT 4 FEASIBILITY & SCOPE ====================
+\begin{frame}{Output 4: Báo cáo tính khả thi \& Phạm vi}{Đánh giá nguồn lực và Ma trận phân định phạm vi dự án (MVP)}
+    \vspace{0.15cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.47\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightGreenBg, colframe=TetrisGreen, colbacktitle=TetrisGreen!20!white, coltitle=TetrisGreen]{Đánh giá tính khả thi}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.12cm}
+                    \item \textbf{Khả thi Kỹ thuật (Technical):} Sử dụng C++20 kết hợp Direct2D phần cứng nhẹ, dựng Game Loop 60 FPS mượt mà không phụ thuộc DLL ngoài.
+                    \item \textbf{Khả thi Thời gian (Schedule):} 8 tuần phát triển theo mô hình lặp (\textit{Iterative / Agile Scrum}).
+                    \item \textbf{Khả thi Nguồn lực (Resource):} Phân tách rõ trách nhiệm Kiến trúc OOP, Đồ họa/Âm thanh và Kiểm thử tự động.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.49\textwidth}
+            \begin{tetrisbox}{Ma trận phạm vi sản phẩm (Scope)}
+                \scriptsize
+                \textbf{Giai đoạn 1: MVP cốt lõi (Bắt buộc)}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.05cm}
+                    \item Ma trận $10 \times 20$, 7 loại Tetromino chuẩn.
+                    \item Hệ thống xoay SRS cơ bản, tính điểm, Game Over.
+                    \item Áp dụng 2 Design Patterns chính (\textit{State, Factory}).
+                \end{itemize}
+                \vspace{0.10cm}
+                \textbf{Giai đoạn 2: Tính năng mở rộng (Đã hoàn thiện)}
+                \begin{itemize}
+                    \setlength{\itemsep}{0.05cm}
+                    \item Wall Kick 5 bước riêng cho khối I, Ghost Piece, Hold Queue.
+                    \item Bảng xếp hạng High Score JSON (\texttt{data/highscores.json}).
+                    \item Hiệu ứng âm thanh đa kênh 8 luồng (SFX Pool + BGM).
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}

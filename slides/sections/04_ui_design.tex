@@ -1,0 +1,85 @@
+% ==================== SLIDE 14: MAIN UI LAYOUT ====================
+\begin{frame}{Thiết kế bố cục màn hình chính}{Bố cục đối xứng chuẩn mực theo Tetris Guideline}
+    \vspace{0.08cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.46\textwidth}
+            \centering
+            \IfFileExists{figures/02_gameplay.png}{%
+                \includegraphics[width=\linewidth, height=5.85cm, keepaspectratio]{figures/02_gameplay.png}%
+            }{%
+                \fbox{\parbox[c][5.8cm][c]{5.8cm}{\centering Gameplay UI Screenshot}}%
+            }
+        \end{column}
+
+        \begin{column}{0.51\textwidth}
+            \vspace{0.15cm}
+            \begin{tetrisbox}{Nguyên tắc thiết kế UI/UX}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{0.12cm}
+                    \item \textbf{Tỷ lệ vàng 3 cột:}
+                    \begin{itemize}
+                        \scriptsize
+                        \item \textit{Cột trái:} Quản lý chiến thuật (\textit{Hold Queue} \& bảng \textit{Thống kê khối}).
+                        \item \textit{Cột giữa:} Trọng tâm thị giác -- Ma trận $10 \times 20$ kèm \textit{Ghost Piece} mờ.
+                        \item \textit{Cột phải:} Thông số tức thời (\textit{Next 3, Score, Level, Lines, Top Score}).
+                    \end{itemize}
+                    \item \textbf{Độ tương phản cao (High Contrast):} Nền xanh đen vũ trụ (\textit{Deep Slate} \texttt{\#0B1220}) tôn nổi các khối màu Neon rực rỡ, giảm mỏi mắt khi chơi lâu.
+                    \item \textbf{Phản hồi thị giác thời gian thực:} Khối chiếu bóng (\textit{Ghost Piece}) định vị chuẩn xác điểm tiếp đất trước khi nhấn \textit{Hard Drop}.
+                \end{itemize}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ==================== SLIDE 15: COLOR SYSTEM & SCREEN FLOW ====================
+\begin{frame}{Hệ thống màu sắc \& Luồng chuyển màn hình}{Quy chuẩn màu sắc Tetris Guideline \& Sơ đồ trạng thái giao diện}
+    \vspace{0.15cm}
+    \begin{columns}[T, totalwidth=\textwidth]
+        \begin{column}{0.49\textwidth}
+            \begin{tetrisbox}[colback=TetrisLightBlueBg, colframe=TetrisPrimaryBlue, colbacktitle=TetrisPrimaryBlue!20!white, coltitle=TetrisPrimaryBlue]{Bảng màu chuẩn Tetris Guideline}
+                \scriptsize
+                \renewcommand{\arraystretch}{1.28}
+                \begin{tabular}{@{}c l l@{}}
+                    \tikz\fill[TetI, rounded corners=1pt] (0,0) rectangle (0.32,0.32); & \textbf{Khối I} & Cyan (\texttt{\#00E5FF}) -- Thẳng $4 \times 1$ \\
+                    \tikz\fill[TetO, rounded corners=1pt] (0,0) rectangle (0.32,0.32); & \textbf{Khối O} & Yellow (\texttt{\#FFD600}) -- Vuông $2 \times 2$ \\
+                    \tikz\fill[TetT, rounded corners=1pt] (0,0) rectangle (0.32,0.32); & \textbf{Khối T} & Purple (\texttt{\#AA00FF}) -- Chữ T $3 \times 2$ \\
+                    \tikz\fill[TetS, rounded corners=1pt] (0,0) rectangle (0.32,0.32); & \textbf{Khối S} & Green (\texttt{\#00E676}) -- Chữ S $3 \times 2$ \\
+                    \tikz\fill[TetZ, rounded corners=1pt] (0,0) rectangle (0.32,0.32); & \textbf{Khối Z} & Red (\texttt{\#FF1744}) -- Chữ Z $3 \times 2$ \\
+                    \tikz\fill[TetJ, rounded corners=1pt] (0,0) rectangle (0.32,0.32); & \textbf{Khối J} & Blue (\texttt{\#2979FF}) -- Móc J $3 \times 2$ \\
+                    \tikz\fill[TetL, rounded corners=1pt] (0,0) rectangle (0.32,0.32); & \textbf{Khối L} & Orange (\texttt{\#FF9100}) -- Móc L $3 \times 2$ \\
+                \end{tabular}
+            \end{tetrisbox}
+        \end{column}
+
+        \begin{column}{0.48\textwidth}
+            \begin{tetrisbox}{Luồng chuyển đổi màn hình (Screen Flow)}
+                \centering
+                \vspace{0.15cm}
+                \begin{tikzpicture}[
+                    scale=0.69, transform shape,
+                    scr/.style={rectangle, rounded corners=3pt, draw=TetrisPrimaryBlue, fill=TetrisLightBlueBg, font=\bfseries\scriptsize, minimum width=2.5cm, minimum height=0.72cm, align=center},
+                    warnscr/.style={rectangle, rounded corners=3pt, draw=TetrisOrange, fill=TetrisLightOrangeBg, font=\bfseries\scriptsize, minimum width=2.5cm, minimum height=0.72cm, align=center},
+                    arr/.style={-{Latex[length=2mm]}, semithick, TetrisNavy}
+                ]
+                    \node[scr] (menu) at (0, 2.0) {Màn hình Menu chính};
+                    \node[scr] (play) at (0, 0.3) {Màn hình Gameplay};
+                    \node[warnscr] (pause) at (-3.3, 0.3) {Menu Tạm dừng};
+                    \node[scr] (high) at (3.2, 0.3) {Bảng High Score};
+                    \node[warnscr] (over) at (0, -1.45) {Màn hình Game Over};
+
+                    \draw[arr] (menu) -- node[right, font=\tiny]{Bấm Play} (play);
+                    \draw[arr] (menu.east) -| node[above, pos=0.25, font=\tiny]{Xem điểm} (high.north);
+                    \draw[arr] ([yshift=-1mm]high.north) |- ([yshift=-1.2mm]menu.east);
+
+                    \draw[arr] ([yshift=1.5mm]play.west) -- node[above, font=\tiny]{Phím P} ([yshift=1.5mm]pause.east);
+                    \draw[arr] ([yshift=-1.5mm]pause.east) -- node[below, font=\tiny]{Tiếp tục} ([yshift=-1.5mm]play.west);
+
+                    \draw[arr] ([xshift=2mm]play.south) -- node[right, font=\tiny]{Chạm nóc} ([xshift=2mm]over.north);
+                    \draw[arr] ([xshift=-2mm]over.north) -- node[left, font=\tiny]{Chơi lại} ([xshift=-2mm]play.south);
+                \end{tikzpicture}
+                \vspace{0.1cm}
+            \end{tetrisbox}
+        \end{column}
+    \end{columns}
+\end{frame}
